@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caja Rincón</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<h1 class="sr-only">Aplicación de caja registradora con inicio de sesión por correo y catálogo de productos.</h1>
+
+<div id="authScreen">
+  <div class="auth-card" id="authCard">
+    <div class="auth-brand">
+      <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h18M5 9l1.5 10.5A2 2 0 0 0 8.48 21h7.04a2 2 0 0 0 1.98-1.5L19 9M9 9V6a3 3 0 0 1 6 0v3"/></svg></div>
+      <div>
+        <div class="t1">Café Rincón</div>
+        <div class="t2">Acceso de caja</div>
+      </div>
+    </div>
+
+    <div class="auth-tabs" id="authTabs">
+      <div class="auth-tab-indicator" id="authTabIndicator"></div>
+      <button class="auth-tab active" data-mode="login" type="button">Iniciar sesión</button>
+      <button class="auth-tab" data-mode="register" type="button">Crear cuenta</button>
+    </div>
+
+    <form id="authForm" autocomplete="on">
+      <div class="field" id="fEmail">
+        <label for="authEmail">Correo electrónico</label>
+        <input id="authEmail" type="email" autocomplete="email" placeholder="tú@correo.com" required>
+      </div>
+      <div class="field" id="fPass">
+        <label for="authPass">Contraseña</label>
+        <input id="authPass" type="password" autocomplete="current-password" placeholder="••••••••" required>
+      </div>
+      <div class="field" id="fPass2" style="display:none;">
+        <label for="authPass2">Confirmar contraseña</label>
+        <input id="authPass2" type="password" autocomplete="new-password" placeholder="••••••••">
+      </div>
+      <div class="auth-error" id="authError"></div>
+      <button type="submit" class="auth-submit" id="authSubmit">
+        <span class="label" id="authSubmitLabel">Entrar</span>
+        <span class="spinner"><span class="spinner-ring"></span></span>
+        <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg><span id="authSuccessLabel">Bienvenido</span></span>
+      </button>
+    </form>
+    <div class="auth-switch" id="authSwitch">¿No tienes cuenta? <button type="button" id="switchToRegister">Regístrate</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <div class="ic" id="toastIcon"></div>
+  <p id="toastMsg"></p>
+</div>
+
+<div class="app" id="mainApp">
+  <div class="topbar">
+    <div class="brand">
+      <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h18M5 9l1.5 10.5A2 2 0 0 0 8.48 21h7.04a2 2 0 0 0 1.98-1.5L19 9M9 9V6a3 3 0 0 1 6 0v3"/></svg></div>
+      <div>
+        <div class="brand-name">Café Rincón</div>
+        <div class="brand-sub">Caja 01</div>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:14px;">
+      <div id="todayStats" style="font-size:12px; color:var(--text-faint); font-family:var(--font-display);"></div>
+      <div class="clock" id="clock">--:--:--</div>
+      <div class="user-chip">
+        <div class="avatar" id="userAvatar">?</div>
+        <span id="userEmailLabel"></span>
+      </div>
+      <button class="logout-btn" id="logoutBtn">Salir</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="catalog">
+      <div class="tabs" id="tabs" role="tablist">
+        <div class="tab-indicator" id="tabIndicator"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+
+    <div class="register">
+      <div class="ticket-head">
+        <h2>Ticket actual</h2>
+        <button class="void-btn" id="voidBtn">Vaciar</button>
+      </div>
+      <div class="ticket" id="ticket">
+        <div class="empty-state" id="emptyState">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18M5 9l1.5 10.5A2 2 0 0 0 8.48 21h7.04a2 2 0 0 0 1.98-1.5L19 9M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+          <p>Toca un producto para añadirlo al ticket</p>
+        </div>
+      </div>
+      <div class="display-wrap">
+        <div class="display">
+          <div class="display-row"><span>Subtotal</span><span id="subLabel">$ 0.00</span></div>
+          <div class="display-row"><span>IVA (10%)</span><span id="taxLabel">$ 0.00</span></div>
+          <div class="odometer" id="odometer"></div>
+        </div>
+      </div>
+      <div class="pay-actions">
+        <div class="secondary-row">
+          <button id="discountBtn">Descuento 10%</button>
+          <button id="clearDiscountBtn">Quitar descuento</button>
+        </div>
+        <button class="charge-btn" id="chargeBtn" disabled>Cobrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<div class="sheet" id="sheet">
+  <div class="grabber"></div>
+  <div class="sheet-body">
+    <h3>Método de pago</h3>
+    <div class="pay-methods" id="payMethods">
+      <div class="pay-method" data-m="cash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg><span>Efectivo</span></div>
+      <div class="pay-method" data-m="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Tarjeta</span></div>
+    </div>
+    <div class="sheet-total"><span class="l">Total a cobrar</span><span class="v" id="sheetTotal">$0.00</span></div>
+    <button class="confirm-btn" id="confirmPay">
+      <span class="label">Confirmar cobro</span>
+      <span class="spinner"><span class="spinner-ring"></span></span>
+      <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>Cobrado</span>
+    </button>
+  </div>
+</div>
+
+<div class="success-layer" id="successLayer">
+  <div class="success-card">
+    <div class="check-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></div>
+    <p>Cobro completado</p>
+    <div class="amt" id="successAmt">$0.00</div>
+  </div>
+</div>
+
+<div class="confirm-modal" id="confirmModal">
+  <div class="confirm-card">
+    <h4>Vaciar el ticket</h4>
+    <p>Se eliminarán todos los artículos añadidos.</p>
+    <div class="row">
+      <button id="cancelVoid">Cancelar</button>
+      <button class="destructive" id="okVoid">Vaciar</button>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
